@@ -1,0 +1,528 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+/* Reset and base styles  */
+* {
+	padding: 0px;
+	margin: 0px;
+	border: none;
+    font-family: "Roboto", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+/* Links */
+
+a, a:link, a:visited  {
+    text-decoration: none;
+    color:rgb(26, 26, 26);
+}
+
+a:hover  {
+    text-decoration: none;
+}
+
+/* Common */
+
+aside, nav, footer, header, section, main {
+	display: block;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+    font-size: inherit;
+	font-weight: inherit;
+}
+
+ul, ul li {
+	list-style: none;
+}
+
+img {
+	vertical-align: top;
+}
+
+img, svg {
+	max-width: 100%;
+	height: auto;
+}
+
+address {
+  font-style: normal;
+}
+
+/* Form */
+
+input, textarea, button, select {
+	font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    background-color: transparent;
+}
+
+input::-ms-clear {
+	display: none;
+}
+
+button, input[type="submit"] {
+    display: inline-block;
+    box-shadow: none;
+    background-color: transparent;
+    background: none;
+    cursor: pointer;
+}
+
+input:focus, input:active,
+button:focus, button:active {
+    outline: none;
+}
+
+button::-moz-focus-inner {
+	padding: 0;
+	border: 0;
+}
+
+label {
+	cursor: pointer;
+}
+
+legend {
+	display: block;
+}
+
+input[type='file'] {
+	max-width: 100%;
+}
+
+:root {
+    --primary-color: #F1A501;
+    --primary-dark: #0056b3;
+    --secondary-color: #00a5b9;
+    --accent-color: #DF6951;
+    --text-color: #333;
+    --white: #fff;
+    --container-max-width: 1200px;
+    --graident-text:radial-gradient(circle, rgba(252, 245, 244, 1) 77%, rgba(249, 235, 232, 1) 94%, rgba(236, 191, 183, 1) 95%, rgba(222, 145, 133, 1) 100%);
+    --gradient-bg:linear-gradient(90deg,rgba(222, 145, 133, 1) 0%, rgba(223, 105, 81, 1) 10%, rgba(223, 105, 81, 1) 90%, rgba(222, 145, 133, 1) 100%);
+}
+
+
+/* ______________________ HEADER ____________________*/
+body{
+    padding-top:78px ;
+}
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    z-index: 1000; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+.header_container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin: 0 auto;
+}
+.header_container-logo__title{
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color:var(--accent-color);
+}
+.header_list {
+    display: flex;
+    list-style: none;
+    gap:30px;
+    margin: 0;
+}
+
+.header_list-item a{
+        padding: 5px 10px;
+    border-radius: 10px;
+    
+}
+.header_list-item a:hover{
+    background: var(--primary-color);   
+    color: white;
+    transition: all 0.4s ease;
+
+}
+.main-nav a:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+.main-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+}
+
+/* ______________________ HERO ____________________*/
+
+
+
+.hero{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    min-height: 60vh;
+    background: #DE9185;
+    background: var(--gradient-bg);
+}
+.hero.container{
+    margin: 0 auto;
+}
+.hero_container-content-title{
+    font-size: 56px;
+    text-align: center;
+    background:var(--graident-text);
+
+  -webkit-background-clip: text; /* для Chrome/Safari */
+  -webkit-text-fill-color: transparent; /* делаем текст прозрачным, чтобы был виден градиент */
+  background-clip: text; /* для Firefox (новых версий) */
+} 
+.hero_container-content-subtitle {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    margin-bottom: var(--spacing-md);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    color: rgba(255, 255, 255, 0.8);
+        font-size: 20px;
+    text-align: center;
+    margin-top: 15px;
+}
+.hero_container-content-button{
+    background: var(--primary-color);
+    border: none;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top:25px;
+}
+
+
+/* ______________________ services ____________________*/
+
+
+.services {
+    padding: 70px 0;
+    background: #ececec;
+}
+.services_container-title {
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 40px;
+    text-align: center;
+    margin-top: 15px;
+    background:rgb(26, 26, 26);
+  -webkit-background-clip: text; /* чтобы фон обрезался по форме текста */
+  -webkit-text-fill-color: transparent; /* чтобы сам текст был прозрачным и был виден градиент */
+  background-clip: text; /* поддержка для Firefox */
+}
+.services_container-block {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* hetaqrqira esi inchvor meky knkati:D by Vardan */
+
+.services_container-card{
+    background: var(--white);
+    text-align: center;
+    padding: 64px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+.services_container-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    border-color: var(--primary-color);
+}
+
+.services-card-icon{
+    width: 50px;
+    height: 50px;
+    margin: 0 auto;
+    margin-bottom: 10px;
+}
+.services_container-card h3{
+    font-size: 21px;
+    font-weight: bold;
+    background: var(--gradient-bg);
+    -webkit-background-clip: text; /* чтобы фон обрезался по форме текста */
+    -webkit-text-fill-color: transparent; /* чтобы сам текст был прозрачным и был виден градиент */
+    background-clip: text; /* поддержка для Firefox */
+}
+.services_container-card p{
+    font-size: 16px;
+    background: rgb(88, 88, 88);
+    -webkit-background-clip: text; /* чтобы фон обрезался по форме текста */
+    -webkit-text-fill-color: transparent; /* чтобы сам текст был прозрачным и был виден градиент */
+    background-clip: text; /* поддержка для Firefox */
+}
+
+
+
+/* ______________________ about ____________________*/
+
+.about {
+padding:60px 0px;
+}
+.about_container {
+
+}
+.container {
+
+}
+.about_container-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: center;
+
+}
+.about_container-content-text {
+
+}
+.about-text {
+
+}
+.about-text__title {
+    text-align: center;
+    margin-bottom:30px;
+    font-size: 40px;
+}
+.about-text__paragraph {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333333d7;
+}
+.about-text__list {
+}
+.about-text__list-item {
+        font-size: 18px;    
+    color: #333333ba;
+}
+.about_container-content-img {
+    background: var(--bg-light);
+    padding:60px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 2rem;
+    color: var(--text-light);
+    border: 2px dashed var(--primary-color);
+}
+.about-img {
+}
+.about-img_placeholder {
+    
+}
+.about-img_placeholder p {
+    font-size: 25px;
+    
+}
+
+
+
+/* _____________________ team ______________________________ */
+.team {
+padding:60px 0px;
+    background-color:#ececec;
+}
+.team_container {
+    background-color:#ececec;
+
+}
+.container {
+}
+.team_container-title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 60px;
+}
+.team_container-block {    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:25px;
+}
+.team_block {
+}
+.team_block-article {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    
+}
+.team_article {
+}
+.team_article-img {
+    margin-bottom: 20px;
+    text-align: center;
+font-size: 50px;
+}
+.team_article-subtitle {
+    
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 25px;
+    color: var(--accent-color);
+}
+.team_article-paragraph {
+    color: var(--secondary-color);
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+.team_article-text {
+    color: var(--text-color);
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+
+}
+
+/* ----------------------------------------------- */
+
+.footer {
+    margin-block-start: auto;
+    padding-block-start: 24px;
+    padding-block-end: 90px;
+    background-color: #333;
+}
+
+.footer__container:is(.footer__container--bottom) {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    padding-block-start: 48px;
+    column-gap: 72px;
+}
+
+.footer__about {
+    flex: 2;
+    display: grid;
+    row-gap: 16px;
+}
+
+.footer__contacts {
+    flex: 1;
+    display: grid;
+    row-gap: 16px;
+}
+.footer__contacts ul li a{
+    color: var(--white);
+}
+.title-md{
+    color:var(--white);
+    font-size: 20px;
+    
+}
+
+.footer__contacts-list {
+    display: grid;
+    row-gap: 24px;
+}
+
+.footer__contacts-link {
+    display: flex;
+    align-items: center;
+    column-gap: 8px;
+}
+
+.footer__contacts-link i {
+    color: var(--primary-color);
+}
+
+.footer__contacts-link:is(.footer__contacts-link--map) {
+    align-items: start;
+}
+.footer__about-text p{
+    color:var(--white);
+}
+.footer__about-title{
+        color:var(--white);
+}
+
+.footer__navigation {
+    flex: 1;
+    display: grid;
+    row-gap: 16px;
+}
+.footer__navigation ul li a{
+    color: var(--white);
+}
+.footer__subscribe-text p{
+    color: var(--white);
+
+}
+.footer__navigation-list {
+    display: grid;
+    row-gap: 16px;
+}
+
+.footer__navigation-link {
+    color: #000;
+    font-weight: 600;
+    transition: color 200ms;
+}
+
+.footer__navigation-link:is(:hover, :active) {
+    color: var(--accent-color);
+}
+
+.footer__subscribe {
+    flex: 2;
+    display: grid;
+    row-gap: 16px;
+}
+
+.footer__subscribe-wrapper {
+    display: grid;
+    row-gap: 16px;
+}
+
+.footer__subscribe-form {
+    display: flex;
+    column-gap: 8px;
+}
+
+
+.footer__subscribe-form-input {
+    border: none;
+    max-height: 100%;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.footer__subscribe-form-input::placeholder {
+    color: #575757;
+}
+
+.footer__subscribe-form-input:is(:focus-visible) {
+    -moz-outline-color: var(--accent-color);
+    outline-color: var(--accent-color);
+    outline-offset: 2px;
+}
